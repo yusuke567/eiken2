@@ -1,0 +1,742 @@
+/* ========== リセット・ベース ========== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  background: #eef2f7;
+  color: #333;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========== 画面切替 ========== */
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ========== スタート画面 ========== */
+.start-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 32px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(55, 90, 127, 0.12);
+}
+
+.start-emoji {
+  font-size: 48px;
+  margin-bottom: 16px;
+  letter-spacing: 8px;
+}
+
+.start-card h1 {
+  font-size: 32px;
+  color: #3a6ea5;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.hint-text {
+  font-size: 14px;
+  color: #8babc7;
+  margin-bottom: 28px;
+}
+
+/* ========== ボタン ========== */
+.btn-primary {
+  background: linear-gradient(135deg, #3a6ea5, #5a9fd4);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 48px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(58, 110, 165, 0.3);
+  letter-spacing: 2px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(58, 110, 165, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(58, 110, 165, 0.3);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #3a6ea5;
+  border: 2px solid #b3cfe0;
+  border-radius: 50px;
+  padding: 12px 36px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  letter-spacing: 1px;
+}
+
+.btn-secondary:hover {
+  background: #f0f5fa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(58, 110, 165, 0.15);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+.retry-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* ========== ゲーム画面 ========== */
+#gameScreen {
+  justify-content: flex-start;
+  padding-top: 0;
+}
+
+#scoreBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  padding: 16px 20px;
+  background: #fff;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.score-display {
+  font-size: 18px;
+  font-weight: bold;
+  color: #e09600;
+}
+
+.streak-display {
+  font-size: 16px;
+  font-weight: bold;
+  color: #3a6ea5;
+  min-width: 80px;
+  text-align: center;
+}
+
+.progress-display {
+  font-size: 14px;
+  color: #999;
+}
+
+#gameArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+  position: relative;
+  cursor: text;
+  overflow: hidden;
+}
+
+/* ========== タイマー ========== */
+.timer-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+  padding: 12px 20px 0;
+}
+
+.timer-bar {
+  flex: 1;
+  height: 8px;
+  background: #dce4ed;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5ec49e, #8babc7);
+  border-radius: 4px;
+  transition: width 1s linear;
+  width: 100%;
+}
+
+.timer-fill.timer-danger {
+  background: linear-gradient(90deg, #e06060, #e09600);
+  animation: pulse 0.5s ease-in-out infinite;
+}
+
+.timer-text {
+  font-size: 14px;
+  font-weight: bold;
+  color: #999;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* ========== 絵文字表示 ========== */
+.emoji-area {
+  font-size: clamp(60px, 15vw, 120px);
+  line-height: 1;
+  margin-bottom: 8px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ========== 日本語ヒント ========== */
+.japanese-hint {
+  font-size: 20px;
+  color: #888;
+  margin-bottom: 28px;
+}
+
+/* ========== 文字ボックス ========== */
+.letter-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.letter-box {
+  width: clamp(28px, 8vw, 44px);
+  height: clamp(36px, 10vw, 56px);
+  border: 2px dashed #ccd5df;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(16px, 4vw, 24px);
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+  text-transform: lowercase;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+
+.letter-box.ghost-letter {
+  color: #d0cdd5;
+}
+
+.letter-box.space-box {
+  width: clamp(16px, 4vw, 24px);
+  border: none;
+  background: transparent;
+}
+
+.letter-box.hint {
+  background: #e8f0fa;
+  border: 2px solid #8babc7;
+  color: #4a7faa;
+}
+
+.letter-box.correct {
+  background: #e0f5ec;
+  border: 2px solid #5ec49e;
+  color: #2d8a5e;
+  animation: popIn 0.3s ease;
+}
+
+.letter-box.wrong {
+  animation: shake 0.4s ease;
+  border-color: #e06060;
+  background: #fef0f0;
+}
+
+.letter-box.active {
+  border-color: #3a6ea5;
+  border-style: solid;
+  box-shadow: 0 0 8px rgba(58, 110, 165, 0.3);
+}
+
+.letter-box.extra-hint {
+  background: #fff8e1;
+  border: 2px solid #e09600;
+  color: #b07800;
+}
+
+.letter-box.timeout {
+  background: #f5f5f5;
+  border: 2px solid #ccc;
+  color: #999;
+}
+
+/* ========== フィードバック ========== */
+.feedback-text {
+  font-size: 20px;
+  font-weight: bold;
+  min-height: 32px;
+  color: #3a6ea5;
+  text-align: center;
+}
+
+/* ========== スコアポップアップ ========== */
+.score-popup {
+  position: absolute;
+  font-size: 24px;
+  font-weight: bold;
+  color: #e09600;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.score-popup.show {
+  animation: floatUp 1s ease-out forwards;
+}
+
+/* ========== プログレスバー ========== */
+.progress-bar-container {
+  width: 100%;
+  max-width: 600px;
+  padding: 0 20px 20px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #dce4ed;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8babc7, #3a6ea5);
+  border-radius: 6px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+/* ========== タップヒント（モバイル用） ========== */
+.tap-hint {
+  display: none;
+  font-size: 14px;
+  color: #8faab8;
+  margin-top: 12px;
+  animation: tapPulse 2s ease-in-out infinite;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .tap-hint {
+    display: block;
+  }
+}
+
+@keyframes tapPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ========== 入力フィールド（iOS Safari/Chrome対応） ========== */
+#hiddenInput {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 100px;
+  height: 44px;
+  font-size: 16px; /* iOS: 16px未満だとズームされる */
+  opacity: 1;
+  border: none;
+  outline: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* ========== 結果画面 ========== */
+.result-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 36px 28px;
+  text-align: center;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(55, 90, 127, 0.12);
+}
+
+.result-card h2 {
+  font-size: 28px;
+  color: #3a6ea5;
+  margin-bottom: 20px;
+}
+
+.final-score {
+  font-size: 48px;
+  font-weight: bold;
+  color: #e09600;
+  margin-bottom: 20px;
+}
+
+.final-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-item {
+  background: #f0f4f8;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: bold;
+  color: #555;
+}
+
+/* ========== 復習セクション ========== */
+.review-section {
+  margin-bottom: 24px;
+}
+
+.review-title {
+  font-size: 16px;
+  color: #3a6ea5;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.review-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.review-word {
+  background: #f0f4f8;
+  border: 1px solid #b3cfe0;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: #3a6ea5;
+}
+
+/* ========== 前回比の差分バッジ ========== */
+.diff-up {
+  display: inline-block;
+  font-size: 14px;
+  color: #5ec49e;
+  font-weight: bold;
+  margin-left: 4px;
+}
+
+.diff-down {
+  display: inline-block;
+  font-size: 14px;
+  color: #e06060;
+  font-weight: bold;
+  margin-left: 4px;
+}
+
+.diff-same {
+  display: inline-block;
+  font-size: 14px;
+  color: #ccc;
+  font-weight: bold;
+  margin-left: 4px;
+}
+
+/* ========== 得点の内訳 ========== */
+.score-breakdown {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.breakdown-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #3a6ea5;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.breakdown-summary {
+  background: #f5f8fb;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #e4eaf0;
+}
+
+.breakdown-row:last-child {
+  border-bottom: none;
+}
+
+.breakdown-row.breakdown-total {
+  border-top: 2px solid #c5d6e5;
+  margin-top: 4px;
+  padding-top: 10px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.breakdown-label {
+  color: #888;
+}
+
+.breakdown-value {
+  color: #555;
+  font-weight: bold;
+}
+
+.breakdown-value.positive {
+  color: #5ec49e;
+}
+
+.breakdown-value.negative {
+  color: #e06060;
+}
+
+/* ========== 単語ごとの結果 ========== */
+.word-detail {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.detail-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #3a6ea5;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.word-list-detail {
+  max-height: 240px;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: #f5f8fb;
+}
+
+.word-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #e4eaf0;
+}
+
+.word-row:last-child {
+  border-bottom: none;
+}
+
+.word-row-perfect {
+  background: #f0faf5;
+}
+
+.word-row-timeout {
+  background: #faf0f0;
+}
+
+.word-num {
+  color: #ccc;
+  font-size: 11px;
+  min-width: 18px;
+}
+
+.word-emoji {
+  font-size: 16px;
+}
+
+.word-name {
+  font-weight: bold;
+  color: #555;
+  min-width: 80px;
+}
+
+.word-jp {
+  color: #999;
+  font-size: 11px;
+  flex: 1;
+}
+
+.word-status {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.perfect-badge {
+  background: #e0f5ec;
+  color: #2d8a5e;
+}
+
+.miss-badge {
+  background: #fff3e0;
+  color: #e09600;
+}
+
+.hint-badge {
+  background: #fef0f0;
+  color: #c04040;
+}
+
+.timeout-badge {
+  background: #f0f0f0;
+  color: #999;
+}
+
+.word-score {
+  font-weight: bold;
+  color: #e09600;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* ========== アニメーション ========== */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-60px); opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes sparkle {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.2) rotate(180deg); opacity: 0.8; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+.bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.bounce:hover {
+  animation: none;
+}
+
+/* キラキラエフェクト */
+.sparkle-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.sparkle-star {
+  position: absolute;
+  font-size: 24px;
+  animation: sparkle 0.8s ease-out forwards;
+}
+
+/* ========== レスポンシブ ========== */
+@media (max-width: 480px) {
+  .start-card {
+    padding: 28px 20px;
+  }
+
+  .start-card h1 {
+    font-size: 26px;
+  }
+
+  #scoreBar {
+    padding: 12px 16px;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .score-display {
+    font-size: 15px;
+  }
+
+  .japanese-hint {
+    font-size: 17px;
+  }
+
+  .feedback-text {
+    font-size: 17px;
+  }
+
+  .result-card {
+    padding: 28px 20px;
+  }
+
+  .final-score {
+    font-size: 36px;
+  }
+}
